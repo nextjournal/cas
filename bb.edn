@@ -1,6 +1,5 @@
 {:min-bb-version "0.5.1"
- :deps {mvxcvi/alphabase {:mvn/version "3.0.185"}
-        mvxcvi/multiformats {:mvn/version "1.0.125"}}
+ :deps {mvxcvi/multiformats {:mvn/version "1.0.125"}}
  :paths ["src"]
  :tasks
  {upload {:doc "Upload a file to CAS"

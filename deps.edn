@@ -1,5 +1,4 @@
 {:deps {babashka/process {:mvn/version "0.0.2"}
-        mvxcvi/alphabase {:mvn/version "3.0.185"}
         mvxcvi/multiformats {:mvn/version "1.0.125"}
         org.clojure/tools.cli {:mvn/version "1.0.206"}}
 
