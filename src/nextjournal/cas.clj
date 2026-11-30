@@ -1,11 +1,11 @@
 (ns nextjournal.cas
   (:gen-class)
-  (:require [alphabase.base58 :as base58]
-            [babashka.process :refer [process]]
+  (:require [babashka.process :refer [process]]
             [clojure.tools.cli :refer [parse-opts]]
             [clojure.java.io :as io]
             [clojure.edn :as edn]
             [clojure.string :as str]
+            [multiformats.base :as mbase]
             [multiformats.hash :as hash]))
 
 (defn read-config
@@ -17,7 +17,7 @@
        edn/read-string)))
 
 (defn base58-sha [s]
-  (->> s hash/sha2-512 hash/encode base58/encode))
+  (->> s hash/sha2-512 hash/encode (mbase/format* :base58btc)))
 
 (defn mime-type [{:as _config :keys [mime-types]} file]
   (some-> (filter (fn [[k _]] (str/ends-with? file k)) mime-types)
