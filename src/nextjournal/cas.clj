@@ -5,8 +5,8 @@
             [clojure.java.io :as io]
             [clojure.edn :as edn]
             [clojure.string :as str]
-            [multiformats.hash :as hash]
-            [multiformats.base.b58 :as b58]))
+            [multiformats.base :as mbase]
+            [multiformats.hash :as hash]))
 
 (defn read-config
   ([]
@@ -17,7 +17,7 @@
        edn/read-string)))
 
 (defn base58-sha [s]
-  (->> s hash/sha2-512 hash/encode b58/format-btc))
+  (->> s hash/sha2-512 hash/encode (mbase/format* :base58btc)))
 
 (defn mime-type [{:as _config :keys [mime-types]} file]
   (some-> (filter (fn [[k _]] (str/ends-with? file k)) mime-types)
